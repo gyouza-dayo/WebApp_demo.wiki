@@ -32,3 +32,12 @@ body タグ内に使われるタグの多くは「ブロックレベル要素」
 ×配置不可
 * インライン要素の中にブロックレベル要素
 
+  
+
+***
+
+
+参考：
+> https://developer.mozilla.org/ja/docs/Web/HTML/Inline_elements
+  
+> http://www.htmq.com/htmlkihon/005.shtml#:~:text=%E3%82%A4%E3%83%B3%E3%83%A9%E3%82%A4%E3%83%B3%E8%A6%81%E7%B4%A0%E3%81%AF%E3%80%81%E4%B8%BB%E3%81%AB,%E9%83%A8%E3%81%A8%E3%81%97%E3%81%A6%E8%A1%A8%E7%A4%BA%E3%81%95%E3%82%8C%E3%81%BE%E3%81%99%E3%80%82
