@@ -1,27 +1,42 @@
 
-## メッセージ式 #{...}  
+***
 
+## メッセージ式 #{...}
 .propertiesファイルなどの外部定義ファイルからメッセージを取り出す。  
-.htmlファイルと**同じファイル名**の.propertiesファイルが参照される。
+<br>
 
-* hello.propreties  
-`morning=おはようございます`  
+1. 外部定義用の.propertiesファイルを作成する
+   * messages.propreties  
+`morning=おはようございます`
+<br>
 
-* hello.html  
-`<p th:text="#{morning}">おはようございます</p>`  
+2. application.propertiesに 1. で作成した外部定義ファイルを定義する
+   * application.properties  
+`spring.messages.basename=messages`  
+`spring.messages.cache-duration=-1`  
+`spring.messages.encoding=UTF-8`
+<br>
 
-＊実践しようとして #{moening} とスペルミスをしたら画面には以下のように表示された！  
+3. Thymeleafテンプレートファイルで、メッセージ式に外部定義したkeyを指定する
+   * hello.html  
+`<p th:text="#{morning}">おはようございます</p>`
+<br>
+
+＊application.properties に未定義のまま実行したら画面の以下のように表示された！  
 ??moening_ja??
+<br><br>
+
 
 ### メッセージの国際化  
 
-クライアントからのAccept-LanguageHTTPリクエストヘッダで指定します。  
-指定された言語に対応したプロパティファイルがなかった場合は、ロケールなしの「hello.properties」が使われます。  
+リクエスト元の言語に対応した.propertiesファイルからメッセージを取り出す事が出来る。  
 
-hello_en_US.properties  
-`morning=Good morning` 
+クライアントから送られた Accept-LanguageHTTPリクエストヘッダ の値に対応した「ファイル名 **_ロケール値** .properties」が読み込まれる。  
+指定された言語に対応した.propertiesファイルが無かった場合は、ロケールなしの「ファイル名.properties」が読み込まれる。  
 
-
+* messages_en_US.properties  
+`morning=Good morning`  
+<br>
 
 ***
 参考：
